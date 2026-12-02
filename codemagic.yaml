@@ -1,4 +1,5 @@
 
+
 workflows:
   android-workflow:
     name: Monofish Android APK
@@ -7,13 +8,10 @@ workflows:
     environment:
       flutter: stable
     scripts:
-      - name: Extract and prepare Flutter project
+      - name: Build Monofish Android app
         script: |
-          unzip -q monofish_flutter_starter.zip -d extracted
-          cd extracted/monofish_app
-          flutter create --platforms=android .
+          cd monofish_app
           flutter pub get
           flutter build apk --release
     artifacts:
-      - extracted/monofish_app/build/app/outputs/flutter-apk/app-release.apk
-      
+      - monofish_app/build/app/outputs/flutter-apk/app-release.apk
