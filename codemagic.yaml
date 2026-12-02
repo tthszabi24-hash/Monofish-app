@@ -13,6 +13,6 @@ workflows:
           cd monofish_app
           flutter create --platforms=android .
           flutter pub get
-          flutter build apk --release -x lintVitalAnalyzeRelease
+          flutter build apk --release --android-skip-build-dependency-validation
     artifacts:
       - monofish_app/build/app/outputs/flutter-apk/app-release.apk
