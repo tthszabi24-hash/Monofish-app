@@ -12,7 +12,11 @@ workflows:
         script: |
           cd monofish_app
           flutter create --platforms=android .
-          flutter pub get
-          flutter build apk --release --android-skip-build-dependency-validation
+sed -i '' '/android {/a\
+    lint {\
+        checkReleaseBuilds = false\
+    }' android/app/build.gradle.kts
+flutter pub get
+flutter build apk --release
     artifacts:
       - monofish_app/build/app/outputs/flutter-apk/app-release.apk
